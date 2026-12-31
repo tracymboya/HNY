@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,12 +21,12 @@
     <div id="goldDust"></div>
     <div id="petalContainer"></div>
 
+    <!-- WELCOME SCREEN -->
     <section class="screen welcome-screen active" id="welcomeScreen">
         <div class="welcome-glow"></div>
 
         <div class="welcome-content">
-            <p class="eyebrow">SPECIAL NEW YEAR </p>
-
+            <p class="eyebrow">SPECIAL NEW YEAR</p>
             <div class="welcome-heart">♥</div>
 
             <h1>For My <span>Becky</span></h1>
@@ -44,6 +43,7 @@
         </div>
     </section>
 
+    <!-- COUNTDOWN SCREEN -->
     <section class="screen main-screen" id="mainExperience">
         <div class="main-glow"></div>
 
@@ -58,7 +58,7 @@
                 This new beginning is more beautiful with you.
             </p>
 
-            <div class="countdown" id="countdown">
+            <div class="countdown">
                 <div class="time-card">
                     <span id="days">00</span>
                     <small>Days</small>
@@ -85,24 +85,33 @@
             </p>
 
             <div class="countdown-actions">
-                <button class="primary-button celebrate-button" id="celebrateButton">
+                <button class="primary-button" id="celebrateButton">
                     Celebrate Now ✨
-                </button>
-
-                <button class="secondary-button" id="letterButton">
-                    A Little Love Letter ♡
                 </button>
             </div>
 
-            <button class="text-button special-button" id="specialButton">
+            <!-- THESE TWO BUTTONS ARE SIDE BY SIDE -->
+            <div class="special-actions">
+                <button class="secondary-button" id="letterButton">
+                    A Little Love Letter ♡
+                </button>
+
+                <button class="secondary-button" id="feedbackButton">
+                    Talk to Me, Baby ♡
+                </button>
+            </div>
+
+            <button class="text-button" id="specialButton">
                 ← Something Special
             </button>
         </div>
     </section>
 
+    <!-- MUSIC PLAYER -->
     <div class="music-player" id="musicPlayer">
         <div class="music-info">
             <span class="music-icon">♫</span>
+
             <div>
                 <p class="music-title">A song for us</p>
                 <small id="musicName">Our Song — 01</small>
@@ -118,6 +127,7 @@
     <!-- CELEBRATION SCREEN -->
     <section class="screen celebration-screen" id="celebrationScreen">
         <div class="celebration-content">
+
             <p class="eyebrow">A BRAND NEW BEGINNING</p>
 
             <h1 class="happy-new-year">
@@ -130,8 +140,9 @@
             <div class="celebration-divider">✧ ♡ ✧</div>
 
             <p class="celebration-message">
-            May this year bring you the $1,000 you've been wishing for and so much more, genuine connections and everything your heart desires.
-            And closer to me too🤭.
+                May this year bring you the $1,000 you've been wishing for
+                and so much more, genuine connections and everything your
+                heart desires. And closer to me too🤭.
             </p>
 
             <p class="signature">With all my love ♡</p>
@@ -149,11 +160,14 @@
             <button class="text-button" id="celebrationSpecialButton">
                 A Little Something Special
             </button>
+
         </div>
     </section>
 
+    <!-- LOVE LETTER MODAL -->
     <div class="letter-modal" id="letterModal">
         <div class="letter-card">
+
             <button class="close-letter" id="closeLetter" aria-label="Close letter">×</button>
 
             <p class="letter-eyebrow">A NOTE FROM MY HEART</p>
@@ -161,32 +175,84 @@
             <h2>My Becky,</h2>
 
             <div class="letter-body">
+                <p>
+                    As we step into 2027, I just want you to know
+                    how special you are to me.
+                </p>
 
-    <p>
-        As we step into 2027, I just want you to know
-        how special you are to me.
-    </p>
+                <p>
+                    I really enjoyed having you around and loved every moment
+                    we spent together. I wish you could come again because
+                    honestly, I'd love to make many more memories with you.
+                    I miss having you close, and I can't wait for our next
+                    hangout. ❤️
+                </p>
 
-    <p>
-        I really enjoyed having you around and loved every moment
-        we spent together. I wish you could come again because
-        honestly, I'd love to make many more memories with you.
-        I miss having you close, and I can't wait for our next hangout. ❤️
-    </p>
+                <p>
+                    I'm so glad I met you, and I'm even happier that I get
+                    to step into another year with you.
+                    Here's to more beautiful moments together. ❤️
+                </p>
+            </div>
 
-    <p>
-        I'm so glad I met you, and I'm even happier that I get
-        to step into another year with you.
-        Here's to more beautiful moments together. ❤️
-    </p>
+            <p class="letter-signature">Yours, with love ♡</p>
 
-</div>
+            <button class="primary-button letter-done" id="letterDone">
+                Close with Love
+            </button>
 
-<p class="letter-signature">Yours, with love ♡</p>
+        </div>
+    </div>
 
-<button class="primary-button letter-done" id="letterDone">
-    Close with Love
-</button>
+    <!-- FEEDBACK FORM MODAL -->
+    <div class="feedback-modal" id="feedbackModal">
+        <div class="feedback-card">
+
+            <button class="close-letter" id="closeFeedback" aria-label="Close feedback form">×</button>
+
+            <div class="feedback-decoration">♡</div>
+
+            <p class="letter-eyebrow">WHAT'S ON YOUR MIND</p>
+
+            <h2>Talk to Me Baby.</h2>
+
+            <p class="feedback-intro">
+                I'd love to hear what's on your heart. ❤️
+            </p>
+
+            <form id="feedbackForm" action="https://formspree.io/f/meakdppw" method="POST">
+
+                <label for="feedbackEmail">Your email (optional)</label>
+
+                <input
+                    type="email"
+                    id="feedbackEmail"
+                    name="email"
+                    placeholder="Your email address"
+                >
+
+                <label for="feedbackMessage">Your message</label>
+
+                <textarea
+                    id="feedbackMessage"
+                    name="message"
+                    rows="5"
+                    placeholder="Talk to me baby... ❤️"
+                    required
+                ></textarea>
+
+                <button type="submit" id="sendMessageButton">
+                    Send Message ❤️
+                </button>
+
+            </form>
+
+            <p class="feedback-status" id="feedbackStatus" role="status" aria-live="polite"></p>
+
+            <button class="primary-button feedback-close-after" id="feedbackDone">
+                Close with Love ♡
+            </button>
+
         </div>
     </div>
 
@@ -194,8 +260,9 @@
     <audio id="fingerAudio" src="finger.mp3" loop preload="auto"></audio>
     <audio id="pumAudio" src="pum.mp3" loop preload="auto"></audio>
     <audio id="heavenAudio" src="heaven.mp3" loop preload="auto"></audio>
+    <audio id="twinkleAudio" src="twinkle.mp3" loop preload="auto"></audio>
 
-    <audio id="letterAudio" src="ily.mp3" preload="auto"></audio>
+    <audio id="letterAudio" src="kupendwa.mp3" preload="auto"></audio>
     <audio id="happyAudio" src="happy.mp3" preload="auto"></audio>
 
     <script src="script.js"></script>
