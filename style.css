@@ -1,4 +1,3 @@
-
 * {
     margin: 0;
     padding: 0;
@@ -47,11 +46,9 @@ body {
     z-index: 4;
 }
 
-/* AMBIENT DECORATIONS */
+/* SCREENS */
 
-#welcomeScreen,
-#mainExperience,
-#celebrationScreen {
+.screen {
     position: fixed;
     inset: 0;
     display: none;
@@ -68,12 +65,22 @@ body {
 .welcome-screen,
 .main-screen {
     z-index: 5;
-    background: radial-gradient(ellipse at center, rgba(48, 17, 42, 0.72), rgba(10, 5, 11, 0.94));
+    background: radial-gradient(
+        ellipse at center,
+        rgba(48, 17, 42, 0.72),
+        rgba(10, 5, 11, 0.94)
+    );
 }
 
 .celebration-screen {
     z-index: 5;
-    background: radial-gradient(ellipse at center, rgba(35, 12, 31, 0.12), rgba(10, 5, 11, 0.12));
+    background: transparent !important;
+}
+
+.welcome-screen.active,
+.main-screen.active,
+.celebration-screen.active {
+    z-index: 10;
 }
 
 .welcome-glow,
@@ -117,6 +124,8 @@ body {
     margin-bottom: 28px;
 }
 
+/* WELCOME */
+
 .welcome-heart {
     color: var(--pink);
     font-size: 75px;
@@ -126,21 +135,10 @@ body {
 }
 
 @keyframes heartbeat {
-    0%, 100% {
-        transform: scale(1);
-    }
-
-    15% {
-        transform: scale(1.13);
-    }
-
-    30% {
-        transform: scale(1);
-    }
-
-    45% {
-        transform: scale(1.09);
-    }
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.13); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.09); }
 }
 
 .welcome-content h1 {
@@ -269,7 +267,11 @@ button {
     justify-content: center;
     border: 1px solid rgba(232, 200, 135, 0.28);
     border-radius: 15px;
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025));
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.08),
+        rgba(255, 255, 255, 0.025)
+    );
     box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
     backdrop-filter: blur(10px);
 }
@@ -303,6 +305,15 @@ button {
     align-items: center;
     gap: 13px;
     flex-wrap: wrap;
+}
+
+.special-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 16px;
 }
 
 /* MUSIC PLAYER */
@@ -366,14 +377,12 @@ button {
     font-size: 14px;
 }
 
-.music-controls button:hover {
-    background: rgba(232, 200, 135, 0.15);
-}
-
 /* CELEBRATION */
 
 .celebration-content {
     pointer-events: none;
+    padding-top: 25px;
+    padding-bottom: 45px;
 }
 
 .celebration-content button {
@@ -432,9 +441,10 @@ button {
     margin-top: 25px;
 }
 
-/* LOVE LETTER */
+/* MODALS */
 
-.letter-modal {
+.letter-modal,
+.feedback-modal {
     position: fixed;
     z-index: 30;
     inset: 0;
@@ -442,11 +452,12 @@ button {
     align-items: center;
     justify-content: center;
     padding: 20px;
-    background: rgba(5, 2, 7, 0.82);
+    background: rgba(5, 2, 7, 0.84);
     backdrop-filter: blur(10px);
 }
 
-.letter-modal.show {
+.letter-modal.show,
+.feedback-modal.show {
     display: flex;
     animation: fadeIn 0.35s ease;
 }
@@ -456,7 +467,8 @@ button {
     to { opacity: 1; }
 }
 
-.letter-card {
+.letter-card,
+.feedback-card {
     position: relative;
     width: min(550px, 100%);
     max-height: 90vh;
@@ -490,6 +502,11 @@ button {
     color: #e9c8d8;
     background: transparent;
     font-size: 29px;
+    line-height: 1;
+}
+
+.close-letter:hover {
+    color: var(--gold);
 }
 
 .letter-eyebrow {
@@ -498,7 +515,8 @@ button {
     letter-spacing: 3px;
 }
 
-.letter-card h2 {
+.letter-card h2,
+.feedback-card h2 {
     margin: 18px 0 23px;
     color: var(--gold);
     font-family: "Great Vibes", cursive;
@@ -525,7 +543,127 @@ button {
     margin-top: 10px;
 }
 
-/* GOLD PARTICLES AND PETALS */
+/* FEEDBACK FORM MODAL */
+
+.feedback-card {
+    width: min(500px, 100%);
+    text-align: center;
+}
+
+.feedback-decoration {
+    color: var(--pink);
+    font-size: 32px;
+    margin-bottom: 12px;
+    text-shadow: 0 0 18px rgba(233, 168, 189, 0.5);
+    animation: heartbeat 2s ease-in-out infinite;
+}
+
+.feedback-card h2 {
+    margin: 14px 0;
+    font-size: 43px;
+}
+
+.feedback-intro {
+    margin: 0 auto 23px;
+    max-width: 380px;
+    color: #dfcbd8;
+    font-size: 11px;
+    line-height: 2;
+    font-weight: 300;
+}
+
+.feedback-card form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    gap: 10px;
+}
+
+.feedback-card label {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+.feedback-card input,
+.feedback-card textarea {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid rgba(232, 200, 135, 0.25);
+    border-radius: 11px;
+    outline: none;
+    color: #fff4e8;
+    background: rgba(10, 5, 12, 0.55);
+    font-family: "Montserrat", sans-serif;
+    font-size: 11px;
+    transition: 0.3s ease;
+}
+
+.feedback-card input::placeholder,
+.feedback-card textarea::placeholder {
+    color: #a98d9f;
+}
+
+.feedback-card input:focus,
+.feedback-card textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 15px rgba(232, 200, 135, 0.1);
+}
+
+.feedback-card textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.8;
+}
+
+.feedback-card form button {
+    align-self: center;
+    margin-top: 12px;
+    padding: 14px 28px;
+    border: 1px solid rgba(255, 226, 177, 0.7);
+    border-radius: 40px;
+    color: #24111c;
+    background: linear-gradient(135deg, #f5dfb1, #d5a968);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+    transition: 0.3s ease;
+}
+
+.feedback-card form button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(213, 169, 104, 0.25);
+}
+
+.feedback-card form button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+}
+
+.feedback-status {
+    min-height: 20px;
+    margin-top: 14px;
+    color: var(--soft-gold);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.feedback-close-after {
+    display: none;
+    margin: 12px auto 0;
+}
+
+.feedback-card.sent .feedback-close-after {
+    display: inline-block;
+}
+
+.feedback-card.sent form {
+    display: none;
+}
+
+/* GOLD DUST AND PETALS */
 
 #goldDust,
 #petalContainer {
@@ -553,13 +691,8 @@ button {
         opacity: 0;
     }
 
-    20% {
-        opacity: 0.8;
-    }
-
-    80% {
-        opacity: 0.5;
-    }
+    20% { opacity: 0.8; }
+    80% { opacity: 0.5; }
 
     100% {
         transform: translateY(-110vh);
@@ -582,9 +715,7 @@ button {
         opacity: 0;
     }
 
-    15% {
-        opacity: 0.75;
-    }
+    15% { opacity: 0.75; }
 
     100% {
         transform: translateY(110vh) rotate(540deg);
@@ -595,10 +726,15 @@ button {
 /* MOBILE */
 
 @media (max-width: 600px) {
-    #welcomeScreen,
-    #mainExperience,
-    #celebrationScreen {
+    .screen {
         padding: 25px 16px 100px;
+        align-items: flex-start;
+    }
+
+    .welcome-content,
+    .countdown-content,
+    .celebration-content {
+        margin: auto 0;
     }
 
     .eyebrow {
@@ -642,6 +778,15 @@ button {
         width: min(290px, 100%);
     }
 
+    .special-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .special-actions button {
+        width: min(290px, 100%);
+    }
+
     .music-player {
         left: 50%;
         bottom: 12px;
@@ -650,7 +795,8 @@ button {
         max-width: calc(100% - 20px);
     }
 
-    .letter-card {
+    .letter-card,
+    .feedback-card {
         padding: 38px 23px 28px;
     }
 
@@ -665,49 +811,8 @@ button {
     .year-text {
         font-size: 27px;
     }
-}
 
-@media (max-height: 650px) {
-    #welcomeScreen,
-    #mainExperience,
-    #celebrationScreen {
-        align-items: flex-start;
+    .feedback-card h2 {
+        font-size: 37px;
     }
-
-    .welcome-content,
-    .countdown-content,
-    .celebration-content {
-        margin: auto 0;
-    }
-}
-/* SCREEN VISIBILITY FIX */
-
-.screen {
-    display: none;
-}
-
-.screen.active {
-    display: flex !important;
-}
-
-.welcome-screen.active {
-    z-index: 10;
-}
-
-.main-screen.active,
-.celebration-screen.active {
-    z-index: 10;
-}
-#fireworks {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 4;
-    pointer-events: none;
-}
-
-.celebration-screen {
-    z-index: 5;
-    background: transparent !important;
 }
