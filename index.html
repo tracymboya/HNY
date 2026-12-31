@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#100710">
+    <meta name="description" content="A special New Year celebration for Becky.">
+    <title>Midnight With You | 2027</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="stars"></canvas>
+    <canvas id="fireworks"></canvas>
+
+    <div id="goldDust"></div>
+    <div id="petalContainer"></div>
+
+    <section class="screen welcome-screen active" id="welcomeScreen">
+        <div class="welcome-glow"></div>
+
+        <div class="welcome-content">
+            <p class="eyebrow">SPECIAL NEW YEAR </p>
+
+            <div class="welcome-heart">♥</div>
+
+            <h1>For My <span>Becky</span></h1>
+
+            <p class="welcome-message">
+                Before the year begins.
+            </p>
+
+            <button class="primary-button" id="openButton">
+                Open Your Surprise <span>♡</span>
+            </button>
+
+            <p class="small-note">Just for you momma.</p>
+        </div>
+    </section>
+
+    <section class="screen main-screen" id="mainExperience">
+        <div class="main-glow"></div>
+
+        <div class="countdown-content">
+            <p class="eyebrow">A NEW CHAPTER BEGINS</p>
+
+            <h1 class="main-heading">
+                Counting down to <span>2027</span>
+            </h1>
+
+            <p class="countdown-subtitle">
+                This new beginning is more beautiful with you.
+            </p>
+
+            <div class="countdown" id="countdown">
+                <div class="time-card">
+                    <span id="days">00</span>
+                    <small>Days</small>
+                </div>
+
+                <div class="time-card">
+                    <span id="hours">00</span>
+                    <small>Hours</small>
+                </div>
+
+                <div class="time-card">
+                    <span id="minutes">00</span>
+                    <small>Minutes</small>
+                </div>
+
+                <div class="time-card">
+                    <span id="seconds">00</span>
+                    <small>Seconds</small>
+                </div>
+            </div>
+
+            <p class="midnight-message" id="midnightMessage">
+                Here's to more memories, laughter and love.
+            </p>
+
+            <div class="countdown-actions">
+                <button class="primary-button celebrate-button" id="celebrateButton">
+                    Celebrate Now ✨
+                </button>
+
+                <button class="secondary-button" id="letterButton">
+                    A Little Love Letter ♡
+                </button>
+            </div>
+
+            <button class="text-button special-button" id="specialButton">
+                ← Something Special
+            </button>
+        </div>
+    </section>
+
+    <div class="music-player" id="musicPlayer">
+        <div class="music-info">
+            <span class="music-icon">♫</span>
+            <div>
+                <p class="music-title">A song for us</p>
+                <small id="musicName">Our Song — 01</small>
+            </div>
+        </div>
+
+        <div class="music-controls">
+            <button id="musicToggle" aria-label="Play or pause music">Ⅱ</button>
+            <button id="switchMusic" aria-label="Switch song">⇄</button>
+        </div>
+    </div>
+
+    <!-- CELEBRATION SCREEN -->
+    <section class="screen celebration-screen" id="celebrationScreen">
+        <div class="celebration-content">
+            <p class="eyebrow">A BRAND NEW BEGINNING</p>
+
+            <h1 class="happy-new-year">
+                Happy New Year
+                <span>Hunnie</span>
+            </h1>
+
+            <p class="year-text">2027</p>
+
+            <div class="celebration-divider">✧ ♡ ✧</div>
+
+            <p class="celebration-message">
+            May this year bring you the $1,000 you've been wishing for and so much more, genuine connections and everything your heart desires.
+            And closer to me too🤭.
+            </p>
+
+            <p class="signature">With all my love ♡</p>
+
+            <div class="celebration-actions">
+                <button class="primary-button" id="moreButton">
+                    More Fireworks ✨
+                </button>
+
+                <button class="secondary-button" id="backButton">
+                    ← Back to Countdown
+                </button>
+            </div>
+
+            <button class="text-button" id="celebrationSpecialButton">
+                A Little Something Special
+            </button>
+        </div>
+    </section>
+
+    <div class="letter-modal" id="letterModal">
+        <div class="letter-card">
+            <button class="close-letter" id="closeLetter" aria-label="Close letter">×</button>
+
+            <p class="letter-eyebrow">A NOTE FROM MY HEART</p>
+
+            <h2>My Becky,</h2>
+
+            <div class="letter-body">
+
+    <p>
+        As we step into 2027, I just want you to know
+        how special you are to me.
+    </p>
+
+    <p>
+        I really enjoyed having you around and loved every moment
+        we spent together. I wish you could come again because
+        honestly, I'd love to make many more memories with you.
+        I miss having you close, and I can't wait for our next hangout. ❤️
+    </p>
+
+    <p>
+        I'm so glad I met you, and I'm even happier that I get
+        to step into another year with you.
+        Here's to more beautiful moments together. ❤️
+    </p>
+
+</div>
+
+<p class="letter-signature">Yours, with love ♡</p>
+
+<button class="primary-button letter-done" id="letterDone">
+    Close with Love
+</button>
+        </div>
+    </div>
+
+    <!-- AUDIO FILES -->
+    <audio id="fingerAudio" src="finger.mp3" loop preload="auto"></audio>
+    <audio id="pumAudio" src="pum.mp3" loop preload="auto"></audio>
+    <audio id="heavenAudio" src="heaven.mp3" loop preload="auto"></audio>
+
+    <audio id="letterAudio" src="ily.mp3" preload="auto"></audio>
+    <audio id="happyAudio" src="happy.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
